@@ -5,14 +5,7 @@
   Usage: {% render 'pickup-slot' %}
 {%- endcomment -%}
 {%- if settings.pickup_enable -%}
-  {%- liquid
-    assign current_mode = cart.attributes['Mode de retrait']
-    assign current_slot = cart.attributes['Créneau de retrait']
-    assign is_pickup = false
-    if current_mode == 'Retrait en boutique'
-      assign is_pickup = true
-    endif
-  -%}
+  {%- assign current_slot = cart.attributes['Créneau de retrait'] -%}
   <div class="pickup" data-pickup>
     <script type="application/json" data-pickup-config>
       {
@@ -33,15 +26,12 @@
       }
     </script>
 
-    <label class="pickup__toggle">
-      <input type="checkbox" data-pickup-toggle{% if is_pickup %} checked{% endif %}>
-      <span>{% render 'icon', name: 'pin' %} {{ settings.pickup_label }}</span>
-    </label>
+    <p class="pickup__title">{% render 'icon', name: 'pin' %} {{ settings.pickup_label }}</p>
 
-    <input type="hidden" name="attributes[Mode de retrait]" value="{% if is_pickup %}Retrait en boutique{% endif %}" data-pickup-mode>
-    <input type="hidden" name="attributes[Créneau de retrait]" value="{% if is_pickup %}{{ current_slot | escape }}{% endif %}" data-pickup-value>
+    <input type="hidden" name="attributes[Mode de retrait]" value="Retrait en boutique">
+    <input type="hidden" name="attributes[Créneau de retrait]" value="{{ current_slot | escape }}" data-pickup-value>
 
-    <div class="pickup__fields" data-pickup-fields{% unless is_pickup %} hidden{% endunless %}>
+    <div class="pickup__fields">
       <div class="pickup__row">
         <label class="pickup__field">
           <span>Jour</span>

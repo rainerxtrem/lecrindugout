@@ -81,11 +81,11 @@
     return days;
   }
 
-  function saveAttributes(mode, slot) {
+  function saveAttributes(slot) {
     return fetch("/cart/update.js", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ attributes: { "Mode de retrait": mode, "Créneau de retrait": slot } })
+      body: JSON.stringify({ attributes: { "Mode de retrait": "Retrait en boutique", "Créneau de retrait": slot } })
     }).catch(function (err) { console.error("Pickup slot save failed", err); });
   }
 
@@ -97,11 +97,8 @@
     try { config = JSON.parse(root.querySelector("[data-pickup-config]").textContent); } catch (e) { return; }
     config.slotMinutes = config.slotMinutes || 45;
 
-    var toggle = root.querySelector("[data-pickup-toggle]");
-    var fields = root.querySelector("[data-pickup-fields]");
     var daySelect = root.querySelector("[data-pickup-day]");
     var slotSelect = root.querySelector("[data-pickup-slot]");
-    var modeInput = root.querySelector("[data-pickup-mode]");
     var valueInput = root.querySelector("[data-pickup-value]");
     var error = root.querySelector("[data-pickup-error]");
     var days = buildDays(config);
@@ -134,13 +131,10 @@
     }
 
     function sync(persist) {
-      var on = toggle.checked;
-      var value = on ? currentValue() : "";
-      fields.hidden = !on;
-      modeInput.value = on ? "Retrait en boutique" : "";
+      var value = currentValue();
       valueInput.value = value;
       if (value) error.hidden = true;
-      if (persist) saveAttributes(modeInput.value, value);
+      if (persist) saveAttributes(value);
     }
 
     // Restaure un créneau déjà choisi, s'il est toujours proposé
@@ -158,17 +152,16 @@
     }
     sync(false);
 
-    toggle.addEventListener("change", function () { sync(true); });
     daySelect.addEventListener("change", function () { fillSlots(); sync(true); });
     slotSelect.addEventListener("change", function () { sync(true); });
 
-    // Pas de passage au paiement sans créneau quand le retrait en boutique est coché
+    // Créneau obligatoire : pas de passage au paiement sans jour ni créneau
     var form = root.closest("form");
     if (form) {
       form.addEventListener("submit", function (e) {
         var submitter = e.submitter;
         if (submitter && submitter.name !== "checkout") return;
-        if (toggle.checked && !valueInput.value) {
+        if (!valueInput.value) {
           e.preventDefault();
           error.hidden = false;
           (daySelect.value ? slotSelect : daySelect).focus();
