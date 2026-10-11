@@ -1,0 +1,59 @@
+{%- comment -%}
+  Choix du jour et du créneau de retrait en boutique (Click & Collect).
+  À placer DANS le formulaire du panier : les champs attributes[...] sont envoyés
+  avec la commande et apparaissent dans l'admin Shopify (« Détails supplémentaires »).
+  Usage: {% render 'pickup-slot' %}
+{%- endcomment -%}
+{%- if settings.pickup_enable -%}
+  {%- liquid
+    assign current_mode = cart.attributes['Mode de retrait']
+    assign current_slot = cart.attributes['Créneau de retrait']
+    assign is_pickup = false
+    if current_mode == 'Retrait en boutique'
+      assign is_pickup = true
+    endif
+  -%}
+  <div class="pickup" data-pickup>
+    <script type="application/json" data-pickup-config>
+      {
+        "hours": [
+          {{ settings.pickup_dimanche | json }},
+          {{ settings.pickup_lundi | json }},
+          {{ settings.pickup_mardi | json }},
+          {{ settings.pickup_mercredi | json }},
+          {{ settings.pickup_jeudi | json }},
+          {{ settings.pickup_vendredi | json }},
+          {{ settings.pickup_samedi | json }}
+        ],
+        "slotMinutes": {{ settings.pickup_slot_minutes | default: 45 }},
+        "maxDays": {{ settings.pickup_max_days | default: 7 }},
+        "leadMinutes": {{ settings.pickup_lead_minutes | default: 60 }},
+        "closures": {{ settings.pickup_closures | json }},
+        "current": {{ current_slot | json }}
+      }
+    </script>
+
+    <label class="pickup__toggle">
+      <input type="checkbox" data-pickup-toggle{% if is_pickup %} checked{% endif %}>
+      <span>{% render 'icon', name: 'pin' %} {{ settings.pickup_label }}</span>
+    </label>
+
+    <input type="hidden" name="attributes[Mode de retrait]" value="{% if is_pickup %}Retrait en boutique{% endif %}" data-pickup-mode>
+    <input type="hidden" name="attributes[Créneau de retrait]" value="{% if is_pickup %}{{ current_slot | escape }}{% endif %}" data-pickup-value>
+
+    <div class="pickup__fields" data-pickup-fields{% unless is_pickup %} hidden{% endunless %}>
+      <div class="pickup__row">
+        <label class="pickup__field">
+          <span>Jour</span>
+          <select data-pickup-day aria-label="Jour de retrait"></select>
+        </label>
+        <label class="pickup__field">
+          <span>Créneau</span>
+          <select data-pickup-slot aria-label="Créneau de retrait"></select>
+        </label>
+      </div>
+      {% if settings.pickup_info != blank %}<p class="pickup__info">{{ settings.pickup_info }}</p>{% endif %}
+      <p class="pickup__error" data-pickup-error hidden>Merci de choisir un jour et un créneau de retrait.</p>
+    </div>
+  </div>
+{%- endif -%}

@@ -287,6 +287,28 @@
     ]
   },
   {
+    "name": "Retrait en boutique",
+    "settings": [
+      { "type": "paragraph", "content": "Le client choisit dans le panier un jour et un créneau de retrait. Son choix apparaît sur la commande, dans l'admin Shopify, encadré « Détails supplémentaires »." },
+      { "type": "checkbox", "id": "pickup_enable", "label": "Proposer le choix d'un créneau de retrait", "default": true },
+      { "type": "text", "id": "pickup_label", "label": "Texte de la case à cocher", "default": "Je retire ma commande en boutique (Click & Collect)" },
+      { "type": "text", "id": "pickup_info", "label": "Précision sous les créneaux", "default": "Pensez à choisir aussi « Retrait en boutique » lors du paiement." },
+      { "type": "header", "content": "Horaires de retrait" },
+      { "type": "paragraph", "content": "Format : 10h - 12h30 / 14h30 - 19h. Laisser vide un jour de fermeture." },
+      { "type": "text", "id": "pickup_lundi", "label": "Lundi" },
+      { "type": "text", "id": "pickup_mardi", "label": "Mardi", "default": "10h - 12h30 / 14h30 - 18h30" },
+      { "type": "text", "id": "pickup_mercredi", "label": "Mercredi", "default": "10h - 12h30 / 14h30 - 18h30" },
+      { "type": "text", "id": "pickup_jeudi", "label": "Jeudi", "default": "10h - 12h30 / 14h30 - 19h" },
+      { "type": "text", "id": "pickup_vendredi", "label": "Vendredi", "default": "10h - 12h30 / 14h30 - 19h" },
+      { "type": "text", "id": "pickup_samedi", "label": "Samedi", "default": "10h - 12h30 / 14h30 - 19h" },
+      { "type": "text", "id": "pickup_dimanche", "label": "Dimanche" },
+      { "type": "range", "id": "pickup_slot_minutes", "label": "Durée d'un créneau", "min": 15, "max": 90, "step": 15, "unit": "min", "default": 45 },
+      { "type": "range", "id": "pickup_max_days", "label": "Réservation possible jusqu'à", "min": 1, "max": 14, "step": 1, "unit": "j", "default": 7 },
+      { "type": "range", "id": "pickup_lead_minutes", "label": "Délai minimum de préparation", "min": 0, "max": 240, "step": 15, "unit": "min", "default": 60 },
+      { "type": "textarea", "id": "pickup_closures", "label": "Fermetures exceptionnelles", "info": "Une date par ligne au format JJ/MM/AAAA (ex. 25/12/2026)" }
+    ]
+  },
+  {
     "name": "Réseaux sociaux",
     "settings": [
       {

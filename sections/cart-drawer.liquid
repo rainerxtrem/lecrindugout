@@ -82,6 +82,7 @@
           <div class="cart-drawer__shipping-note">{{ settings.cart_note }}</div>
         {% endif %}
         <form action="{{ routes.cart_url }}" method="post">
+          {% render 'pickup-slot' %}
           <button type="submit" name="checkout" class="btn btn--full">{{ 'cart.general.checkout' | t }}</button>
         </form>
       </div>

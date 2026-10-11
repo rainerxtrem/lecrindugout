@@ -42,6 +42,9 @@
   <link rel="stylesheet" href="{{ 'animations.css' | asset_url }}">
 
   <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  {% if settings.pickup_enable %}
+    <script src="{{ 'pickup-slot.js' | asset_url }}" defer="defer"></script>
+  {% endif %}
 
   {% if settings.cart_type == 'drawer' %}
     <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>

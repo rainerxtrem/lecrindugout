@@ -372,3 +372,25 @@ textarea { min-height: 120px; resize: vertical; }
   border-block: 1px solid currentColor;
   padding-block: 10px;
 }
+
+/* ---------- Créneau de retrait en boutique ---------- */
+
+.pickup {
+  margin: 18px 0 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-gold-line);
+  background: var(--color-off-white);
+  color: var(--color-text-on-light);
+  text-align: left;
+}
+.pickup__toggle { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.92rem; font-weight: 500; }
+.pickup__toggle input { margin-top: 4px; accent-color: var(--color-chocolate); }
+.pickup__toggle span { display: inline-flex; align-items: center; gap: 6px; }
+.pickup__toggle svg { width: 18px; height: 18px; color: var(--color-gold-dark); }
+.pickup__fields { margin-top: 14px; }
+.pickup__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pickup__field { display: flex; flex-direction: column; gap: 5px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.pickup__field select { padding: 10px 12px; font-size: 0.9rem; letter-spacing: 0; text-transform: none; background: #fff; }
+.pickup__info { margin: 10px 0 0; font-size: 0.82rem; opacity: 0.8; }
+.pickup__error { margin: 10px 0 0; font-size: 0.85rem; font-weight: 500; color: var(--color-terracotta-deep); }
+@media screen and (max-width: 420px) { .pickup__row { grid-template-columns: 1fr; } }
