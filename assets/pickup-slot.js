@@ -56,10 +56,6 @@
     return /^\+?[\d\s.\-()]+$/.test(v) && v.replace(/\D/g, "").length >= 10 && v.replace(/\D/g, "").length <= 15;
   }
 
-  function validEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
-  }
-
   function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function buildDays(config) {
@@ -165,10 +161,9 @@
 
     daySelect.addEventListener("change", function () { fillSlots(); sync(true); });
 
-    // Coordonnées obligatoires : enregistrées dans le panier pour figurer sur la commande
+    // Téléphone obligatoire : enregistrées dans le panier pour figurer sur la commande
     var contacts = [
-      { input: root.querySelector("[data-pickup-phone]"), error: root.querySelector("[data-pickup-phone-error]"), key: "Téléphone", valid: validPhone },
-      { input: root.querySelector("[data-pickup-email]"), error: root.querySelector("[data-pickup-email-error]"), key: "E-mail", valid: validEmail }
+      { input: root.querySelector("[data-pickup-phone]"), error: root.querySelector("[data-pickup-phone-error]"), key: "Téléphone", valid: validPhone }
     ].filter(function (c) { return c.input; });
 
     contacts.forEach(function (c) {

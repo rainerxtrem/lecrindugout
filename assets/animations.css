@@ -61,9 +61,13 @@
   background: var(--color-chocolate);
   transition: width 0.4s ease;
 }
-.cart-drawer__items {
+.cart-drawer__body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cart-drawer__items {
   padding: 18px 22px;
   display: flex;
   flex-direction: column;
@@ -84,12 +88,17 @@
 .cart-item__variant { font-size: 0.8rem; opacity: 0.65; margin-bottom: 8px; }
 .cart-item__footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .cart-item__remove { font-size: 0.78rem; text-decoration: underline; opacity: 0.6; background: none; border: none; }
+.cart-drawer__summary {
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding: 16px 22px 18px;
+}
 .cart-drawer__footer {
   border-top: 1px solid rgba(0,0,0,0.08);
-  padding: 20px 22px 26px;
+  padding: 12px 22px calc(14px + env(safe-area-inset-bottom));
+  background: var(--color-ivory);
 }
 .cart-drawer__subtotal { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
-.cart-drawer__shipping-note { font-size: 0.8rem; opacity: 0.65; margin-bottom: 16px; }
+.cart-drawer__shipping-note { font-size: 0.8rem; opacity: 0.65; margin-bottom: 6px; }
 
 /* loading state for ajax add to cart */
 .btn.is-loading { position: relative; color: transparent !important; }

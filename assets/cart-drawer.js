@@ -25,7 +25,11 @@
         var doc = parser.parseFromString(html, "text/html");
         var fresh = doc.getElementById("CartDrawer");
         if (fresh) {
+          var body = drawer.querySelector("[data-cart-drawer-body]");
+          var scroll = body ? body.scrollTop : 0;
           drawer.innerHTML = fresh.innerHTML;
+          body = drawer.querySelector("[data-cart-drawer-body]");
+          if (body) body.scrollTop = scroll;
           drawer.className = fresh.className;
         }
         if (openAfter) openDrawer();

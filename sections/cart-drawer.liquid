@@ -24,6 +24,7 @@
       </button>
     </div>
 
+    <div class="cart-drawer__body" data-cart-drawer-body>
     {% if settings.cart_free_shipping_enable %}
       <div class="cart-drawer__shipping-bar">
         {% if remaining_cents == 0 %}
@@ -72,7 +73,7 @@
     </div>
 
     {% if cart.item_count > 0 %}
-      <div class="cart-drawer__footer">
+      <div class="cart-drawer__summary">
         <div class="cart-drawer__subtotal">
           <span>{{ 'cart.general.subtotal' | t }}</span>
           <span>{{ cart.total_price | money }}</span>
@@ -81,10 +82,16 @@
         {% if settings.cart_note != blank %}
           <div class="cart-drawer__shipping-note">{{ settings.cart_note }}</div>
         {% endif %}
-        <form action="{{ routes.cart_url }}" method="post">
+        <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm">
           {% render 'pickup-slot' %}
-          <button type="submit" name="checkout" class="btn btn--full">{{ 'cart.general.checkout' | t }}</button>
         </form>
+      </div>
+    {% endif %}
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-drawer__footer">
+        <button type="submit" name="checkout" form="CartDrawerForm" class="btn btn--full">{{ 'cart.general.checkout' | t }}</button>
       </div>
     {% endif %}
   </div>
