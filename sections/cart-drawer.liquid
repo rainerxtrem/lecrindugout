@@ -78,7 +78,6 @@
           <span>{{ 'cart.general.subtotal' | t }}</span>
           <span>{{ cart.total_price | money }}</span>
         </div>
-        <p class="cart-drawer__shipping-note">{{ 'cart.general.shipping_at_checkout' | t }}</p>
         {% if settings.cart_note != blank %}
           <div class="cart-drawer__shipping-note">{{ settings.cart_note }}</div>
         {% endif %}

@@ -57,7 +57,6 @@
               <span>{{ 'cart.general.subtotal' | t }}</span>
               <span>{{ cart.total_price | money }}</span>
             </div>
-            <p class="cart-drawer__shipping-note">{{ 'cart.general.shipping_at_checkout' | t }}</p>
             {% render 'pickup-slot' %}
             <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
               <button type="submit" name="update" class="btn btn--outline btn--full">{{ 'cart.general.edit_quantity' | t }}</button>
