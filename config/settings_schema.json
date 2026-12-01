@@ -292,7 +292,7 @@
       { "type": "paragraph", "content": "Le client doit obligatoirement choisir dans le panier un jour et un créneau de retrait, et indiquer son numéro de téléphone, avant de commander. Son choix apparaît sur la commande, dans l'admin Shopify, encadré « Détails supplémentaires »." },
       { "type": "checkbox", "id": "pickup_enable", "label": "Proposer le choix d'un créneau de retrait", "default": true },
       { "type": "text", "id": "pickup_label", "label": "Titre au-dessus des créneaux", "default": "Retrait en boutique : choisissez votre créneau" },
-      { "type": "text", "id": "pickup_info", "label": "Précision sous les créneaux", "default": "Pensez à choisir aussi « Retrait en boutique » lors du paiement." },
+      { "type": "text", "id": "pickup_info", "label": "Précision sous les créneaux", "info": "Petit texte facultatif sous le créneau. Laisser vide pour ne rien afficher." },
       { "type": "header", "content": "Horaires de retrait" },
       { "type": "paragraph", "content": "Format : 10h - 12h30 / 14h30 - 19h. Laisser vide un jour de fermeture." },
       { "type": "text", "id": "pickup_lundi", "label": "Lundi" },
