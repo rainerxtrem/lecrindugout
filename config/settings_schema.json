@@ -289,7 +289,7 @@
   {
     "name": "Retrait en boutique",
     "settings": [
-      { "type": "paragraph", "content": "Le client doit obligatoirement choisir dans le panier un jour et un créneau de retrait avant de commander. Son choix apparaît sur la commande, dans l'admin Shopify, encadré « Détails supplémentaires »." },
+      { "type": "paragraph", "content": "Le client doit obligatoirement choisir dans le panier un jour et un créneau de retrait, et indiquer son téléphone et son e-mail, avant de commander. Son choix apparaît sur la commande, dans l'admin Shopify, encadré « Détails supplémentaires »." },
       { "type": "checkbox", "id": "pickup_enable", "label": "Proposer le choix d'un créneau de retrait", "default": true },
       { "type": "text", "id": "pickup_label", "label": "Titre au-dessus des créneaux", "default": "Retrait en boutique : choisissez votre créneau" },
       { "type": "text", "id": "pickup_info", "label": "Précision sous les créneaux", "default": "Pensez à choisir aussi « Retrait en boutique » lors du paiement." },

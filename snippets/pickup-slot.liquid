@@ -1,11 +1,14 @@
 {%- comment -%}
-  Choix du jour et du créneau de retrait en boutique (Click & Collect).
+  Choix du jour et du créneau de retrait en boutique (Click & Collect),
+  avec téléphone et e-mail du client obligatoires.
   À placer DANS le formulaire du panier : les champs attributes[...] sont envoyés
   avec la commande et apparaissent dans l'admin Shopify (« Détails supplémentaires »).
   Usage: {% render 'pickup-slot' %}
 {%- endcomment -%}
 {%- if settings.pickup_enable -%}
   {%- assign current_slot = cart.attributes['Créneau de retrait'] -%}
+  {%- assign current_phone = cart.attributes['Téléphone'] | default: customer.phone -%}
+  {%- assign current_email = cart.attributes['E-mail'] | default: customer.email -%}
   <div class="pickup" data-pickup>
     <script type="application/json" data-pickup-config>
       {
@@ -42,8 +45,20 @@
           <select data-pickup-slot aria-label="Créneau de retrait"></select>
         </label>
       </div>
+      <div class="pickup__row pickup__contact">
+        <label class="pickup__field">
+          <span>Téléphone *</span>
+          <input type="tel" name="attributes[Téléphone]" value="{{ current_phone | escape }}" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-required="true" data-pickup-phone>
+        </label>
+        <label class="pickup__field">
+          <span>E-mail *</span>
+          <input type="email" name="attributes[E-mail]" value="{{ current_email | escape }}" autocomplete="email" placeholder="vous@exemple.fr" aria-required="true" data-pickup-email>
+        </label>
+      </div>
       {% if settings.pickup_info != blank %}<p class="pickup__info">{{ settings.pickup_info }}</p>{% endif %}
       <p class="pickup__error" data-pickup-error hidden>Merci de choisir un jour et un créneau de retrait.</p>
+      <p class="pickup__error" data-pickup-phone-error hidden>Merci d'indiquer un numéro de téléphone valide.</p>
+      <p class="pickup__error" data-pickup-email-error hidden>Merci d'indiquer une adresse e-mail valide.</p>
     </div>
   </div>
 {%- endif -%}

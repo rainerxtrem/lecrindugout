@@ -50,6 +50,16 @@
     return set;
   }
 
+  // Au moins 10 chiffres (06 12 34 56 78, +33 6 12 34 56 78…), seuls chiffres, espaces, points, tirets, parenthèses et + autorisés
+  function validPhone(v) {
+    v = String(v || "").trim();
+    return /^\+?[\d\s.\-()]+$/.test(v) && v.replace(/\D/g, "").length >= 10 && v.replace(/\D/g, "").length <= 15;
+  }
+
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+  }
+
   function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function buildDays(config) {
@@ -81,11 +91,12 @@
     return days;
   }
 
-  function saveAttributes(slot) {
+  function saveAttributes(attributes) {
+    attributes["Mode de retrait"] = "Retrait en boutique";
     return fetch("/cart/update.js", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ attributes: { "Mode de retrait": "Retrait en boutique", "Créneau de retrait": slot } })
+      body: JSON.stringify({ attributes: attributes })
     }).catch(function (err) { console.error("Pickup slot save failed", err); });
   }
 
@@ -134,7 +145,7 @@
       var value = currentValue();
       valueInput.value = value;
       if (value) error.hidden = true;
-      if (persist) saveAttributes(value);
+      if (persist) saveAttributes({ "Créneau de retrait": value });
     }
 
     // Restaure un créneau déjà choisi, s'il est toujours proposé
@@ -153,6 +164,27 @@
     sync(false);
 
     daySelect.addEventListener("change", function () { fillSlots(); sync(true); });
+
+    // Coordonnées obligatoires : enregistrées dans le panier pour figurer sur la commande
+    var contacts = [
+      { input: root.querySelector("[data-pickup-phone]"), error: root.querySelector("[data-pickup-phone-error]"), key: "Téléphone", valid: validPhone },
+      { input: root.querySelector("[data-pickup-email]"), error: root.querySelector("[data-pickup-email-error]"), key: "E-mail", valid: validEmail }
+    ].filter(function (c) { return c.input; });
+
+    contacts.forEach(function (c) {
+      c.input.addEventListener("input", function () {
+        if (c.valid(c.input.value)) { c.error.hidden = true; c.input.removeAttribute("aria-invalid"); }
+      });
+      c.input.addEventListener("change", function () {
+        var attrs = {};
+        attrs[c.key] = c.input.value.trim();
+        saveAttributes(attrs);
+      });
+      // Entrée dans le champ : ne pas soumettre le formulaire du panier
+      c.input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); c.input.blur(); }
+      });
+    });
     slotSelect.addEventListener("change", function () { sync(true); });
 
     // Créneau obligatoire : pas de passage au paiement sans jour ni créneau
@@ -161,10 +193,24 @@
       form.addEventListener("submit", function (e) {
         var submitter = e.submitter;
         if (submitter && submitter.name !== "checkout") return;
+        var firstInvalid = null;
         if (!valueInput.value) {
-          e.preventDefault();
           error.hidden = false;
-          (daySelect.value ? slotSelect : daySelect).focus();
+          firstInvalid = daySelect.value ? slotSelect : daySelect;
+        }
+        contacts.forEach(function (c) {
+          c.input.value = c.input.value.trim();
+          var ok = c.valid(c.input.value);
+          c.error.hidden = ok;
+          if (ok) c.input.removeAttribute("aria-invalid");
+          else {
+            c.input.setAttribute("aria-invalid", "true");
+            if (!firstInvalid) firstInvalid = c.input;
+          }
+        });
+        if (firstInvalid) {
+          e.preventDefault();
+          firstInvalid.focus();
         }
       });
     }

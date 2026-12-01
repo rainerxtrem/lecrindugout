@@ -388,7 +388,10 @@ textarea { min-height: 120px; resize: vertical; }
 .pickup__fields { margin-top: 12px; }
 .pickup__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pickup__field { display: flex; flex-direction: column; gap: 5px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
-.pickup__field select { padding: 10px 12px; font-size: 0.9rem; letter-spacing: 0; text-transform: none; background: #fff; }
+.pickup__field select,
+.pickup__field input { padding: 10px 12px; font-size: 0.9rem; letter-spacing: 0; text-transform: none; background: #fff; border: 1px solid var(--color-gold-line); color: inherit; font-family: inherit; width: 100%; box-sizing: border-box; }
+.pickup__field input[aria-invalid="true"] { border-color: var(--color-terracotta-deep); }
+.pickup__contact { margin-top: 10px; }
 .pickup__info { margin: 10px 0 0; font-size: 0.82rem; opacity: 0.8; }
 .pickup__error { margin: 10px 0 0; font-size: 0.85rem; font-weight: 500; color: var(--color-terracotta-deep); }
 @media screen and (max-width: 420px) { .pickup__row { grid-template-columns: 1fr; } }
